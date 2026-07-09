@@ -4,9 +4,31 @@ import project2 from "../assets/project2.png";
 import project3 from "../assets/Sales.PNG";
 import project4 from "../assets/NWT_Load_Dw.png";
 import project5 from "../assets/Evaluation with performance.png";
+import project6 from "../assets/ava_bakes.png";
 import { FaGithub } from "react-icons/fa";
 
 const projects = [
+  {
+    title: "Ava Bakes – AI Powered Bakery Management Platform",
+    description:
+      "A full-stack bakery management system integrating machine learning to provide intelligent recommendations, analytics, and operational insights.",
+    tech: [
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "Python",
+      "Random Forest",
+      "Scikit-learn"
+    ],
+    image: project6, // Add Ava Bakes screenshot import
+    github: "https://github.com/your-username/ava-bakes",
+    details: "/projects/ava-bakes",
+    highlight: [
+      "Built bakery inventory and recipe management system",
+      "Integrated Random Forest machine learning model",
+      "Developed analytics dashboard for business insights"
+    ],
+  },
   {
   title: "Data Warehouse & ETL Pipeline – Northwind Traders",
   description:
@@ -130,19 +152,47 @@ export default function Projects() {
                     ))}
                   </div>
                 </div>
+                
+                {/* Project Links */}
+                <div className="flex gap-3 mt-4">
 
-                {/* GitHub Link */}
-                {project.github && (
-                  
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 text-emerald-400 hover:text-emerald-500 font-semibold border border-emerald-400/30 px-4 py-2 rounded-full transition-all duration-300 hover:bg-emerald-500/10"
-                  >
-                    <FaGithub /> View on GitHub
-                  </a>
-                )}
+                  {project.details && (
+                    <a
+                      href={project.details}
+                      className="
+                      flex-1 inline-flex items-center justify-center gap-2
+                      text-white bg-emerald-500
+                      hover:bg-emerald-600
+                      font-semibold px-4 py-2 rounded-full
+                      transition-all duration-300
+                      "
+                    >
+                      Read More
+                    </a>
+                  )}
+
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                      flex-1 inline-flex items-center justify-center gap-2
+                      text-emerald-400
+                      hover:text-emerald-500
+                      font-semibold
+                      border border-emerald-400/30
+                      px-4 py-2 rounded-full
+                      transition-all duration-300
+                      hover:bg-emerald-500/10
+                      "
+                    >
+                      <FaGithub />
+                      GitHub
+                    </a>
+                  )}
+
+                </div>
               </div>
             </motion.div>
           ))}

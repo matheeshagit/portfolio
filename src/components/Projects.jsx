@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+
 import project1 from "../assets/project1.png";
 import project2 from "../assets/project2.png";
 import project3 from "../assets/Sales.PNG";
@@ -157,8 +159,8 @@ export default function Projects() {
                 <div className="flex gap-3 mt-4">
 
                   {project.details && (
-                    <a
-                      href={project.details}
+                    <Link
+                      to={project.details}
                       className="
                       flex-1 inline-flex items-center justify-center gap-2
                       text-white bg-emerald-500
@@ -168,7 +170,7 @@ export default function Projects() {
                       "
                     >
                       Read More
-                    </a>
+                    </Link>
                   )}
 
                   {project.github && (

@@ -1,10 +1,17 @@
 import { motion } from "framer-motion";
 import { FaGithub, FaBrain, FaDatabase, FaCode } from "react-icons/fa";
 
-import avaHome from "../assets/AvaBakes.png";
-// Add more screenshots later
-// import dashboard from "../assets/ava-dashboard.png";
-// import inventory from "../assets/ava-inventory.png";
+import ProjectFeature from "../components/ProjectFeature";
+import avaHome from "../assets/ava_bakes.png";
+
+import analytics from "../assets/ava-bakes/analytics.png";
+import ingredients from "../assets/ava-bakes/ingredient_management.png";
+import recipes from "../assets/ava-bakes/Recipe_Management.png";
+import orders from "../assets/ava-bakes/orders_management.png";
+import products from "../assets/ava-bakes/cake-show-card.png";
+import forecast from "../assets/ava-bakes/Production_forecast.png";
+import sales from "../assets/ava-bakes/Sales_trend.png";
+import shopping from "../assets/ava-bakes/shopping_list.png";
 
 export default function AvaBakes() {
   return (
@@ -65,7 +72,7 @@ export default function AvaBakes() {
 
 
         {/* Project Description */}
-        <div className="space-y-12">
+        <div>
 
           <Section title="Project Overview">
             <p>
@@ -76,40 +83,91 @@ export default function AvaBakes() {
             </p>
           </Section>
 
-
           <Section title="Key Features">
             <ul className="list-disc list-inside space-y-2">
               <li>Ingredient inventory management</li>
-              <li>Recipe and product management</li>
-              <li>Order management system</li>
-              <li>Analytics dashboard</li>
-              <li>AI-powered recommendation system</li>
+              <li>Recipe management with cost calculation</li>
+              <li>Order tracking system</li>
+              <li>Sales analytics dashboard</li>
+              <li>AI-powered production forecasting</li>
+              <li>Automated shopping list generation</li>
             </ul>
           </Section>
 
 
-          <Section title="Machine Learning Implementation">
-            <p>
-              The AI component uses a Random Forest machine learning model.
-              The workflow includes data preprocessing, feature engineering,
-              model training, evaluation, and backend integration.
-            </p>
+          <ProjectFeature
+                title="Analytics Dashboard"
+                image={analytics}
+                description="
+            The analytics dashboard provides bakery owners with a clear overview of business performance through interactive charts and key performance indicators. It highlights sales trends, inventory levels, and operational insights, helping users make informed decisions using real-time data.
+            "
+            />
 
-            <div className="mt-5 bg-white/5 p-5 rounded-xl border border-white/10">
-              <h3 className="font-bold text-lg mb-3">
-                ML Workflow
-              </h3>
+            <ProjectFeature
+                reverse
+                title="Ingredient Management"
+                image={ingredients}
+                description="
+            Manage bakery ingredients efficiently by tracking stock levels, unit costs, supplier information, and expiration dates. The system automatically updates inventory as recipes are produced, helping reduce waste and prevent stock shortages."
+            />
 
-              <ol className="list-decimal list-inside space-y-2 text-slate-300">
-                <li>Data collection</li>
-                <li>Data preprocessing</li>
-                <li>Feature engineering</li>
-                <li>Random Forest model training</li>
-                <li>Model evaluation</li>
-                <li>API integration</li>
+            <ProjectFeature
+                title="Recipe Management"
+                image={recipes}
+                description="
+            Create and manage recipes by defining ingredient quantities, production costs, and expected output. Recipes are directly connected to inventory, ensuring accurate stock deductions whenever products are prepared."
+            />
+
+            <ProjectFeature
+                reverse
+                title="Order Management"
+                image={orders}
+                description="
+            Track customer orders from creation to completion. The order management module allows bakery staff to monitor order status, production progress, and delivery readiness through a centralized interface."
+            />
+
+            <ProjectFeature
+                title="Cake Showcase"
+                image={products}
+                description="
+            The storefront presents bakery products through an attractive, responsive interface that highlights available cakes and desserts. Customers can browse products with detailed descriptions and pricing."
+            />
+
+            <ProjectFeature
+                reverse
+                title="AI Production Forecast"
+                image={forecast}
+                description="
+            A Random Forest machine learning model analyzes historical bakery sales and predicts future product demand. These forecasts assist bakery owners in optimizing production schedules and reducing ingredient waste."
+            />
+
+            <ProjectFeature
+                title="Sales Trend Analysis"
+                image={sales}
+                description="
+            Interactive visualizations display sales performance across different time periods, helping identify seasonal demand, best-selling products, and revenue growth trends."
+            />
+
+            <ProjectFeature
+                reverse
+                title="AI Shopping List Generator"
+                image={shopping}
+                description="
+            Based on production forecasts and current inventory levels, the system automatically generates a shopping list of required ingredients, helping bakery managers plan purchases more efficiently."
+            />
+
+            <Section title="Machine Learning Workflow">
+
+              <ol className="list-decimal list-inside space-y-2">
+              <li>Data collection and preparation</li>
+              <li>Data cleaning and preprocessing</li>
+              <li>Feature engineering</li>
+              <li>Training Random Forest model</li>
+              <li>Model evaluation</li>
+              <li>Backend API integration</li>
               </ol>
-            </div>
-          </Section>
+
+              </Section>
 
 
           <Section title="Technology Stack">

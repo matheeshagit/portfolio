@@ -23,7 +23,7 @@ const projects = [
       "Scikit-learn"
     ],
     image: project6, // Add Ava Bakes screenshot import
-    github: "https://github.com/your-username/ava-bakes",
+    github: "https://github.com/matheeshagit/cake-app",
     details: "/projects/ava-bakes",
     highlight: [
       "Built bakery inventory and recipe management system",

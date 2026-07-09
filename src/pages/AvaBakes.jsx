@@ -228,7 +228,7 @@ export default function AvaBakes() {
         <div className="mt-16 text-center">
 
           <a
-            href="https://github.com/your-username/ava-bakes"
+            href="https://github.com/matheeshagit/cake-app"
             target="_blank"
             rel="noopener noreferrer"
             className="

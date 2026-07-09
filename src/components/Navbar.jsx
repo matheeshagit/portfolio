@@ -17,7 +17,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sections = ["hero", "about", "skills", "projects", "contact"];
+      const sections = ["hero", "about", "tech-stack", "projects", "contact"];
 
       for (let id of sections) {
         const element = document.getElementById(id);
@@ -38,6 +38,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "About", id: "about" },
+    { name: "TechStack", id: "tech-stack" },
     { name: "Projects", id: "projects" },
     { name: "Contact", id: "contact" },
   ];

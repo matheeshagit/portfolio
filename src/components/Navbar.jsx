@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   FaGithub,
   FaLinkedin,
@@ -54,9 +55,13 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
           {/* Logo */}
-          <h1 className="text-2xl font-bold text-white cursor-pointer">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="text-2xl font-bold text-white cursor-pointer"
+          >
             Matheesha<span className="text-primary">.</span>
-          </h1>
+          </Link>
 
           {/* Desktop Navigation */}
           <ul className="hidden md:flex gap-10 text-white/80 font-medium">

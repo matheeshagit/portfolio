@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { FaGithub, FaBrain, FaDatabase, FaCode } from "react-icons/fa";
 
+import Navbar from "../components/Navbar";
+
 import ProjectFeature from "../components/ProjectFeature";
 import avaHome from "../assets/ava_bakes.png";
 
@@ -8,13 +10,17 @@ import analytics from "../assets/ava-bakes/analytics.png";
 import ingredients from "../assets/ava-bakes/ingredient_management.png";
 import recipes from "../assets/ava-bakes/Recipe_Management.png";
 import orders from "../assets/ava-bakes/orders_management.png";
-import products from "../assets/ava-bakes/cake-show-card.png";
+import products from "../assets/ava-bakes/cake_show_card.png";
 import forecast from "../assets/ava-bakes/Production_forecast.png";
 import sales from "../assets/ava-bakes/Sales_trend.png";
 import shopping from "../assets/ava-bakes/shopping_list.png";
 
 export default function AvaBakes() {
   return (
+    <>
+    
+    <Navbar />
+    
     <section className="min-h-screen bg-slate-900 text-slate-100 py-20">
       <div className="max-w-6xl mx-auto px-6">
 
@@ -26,7 +32,7 @@ export default function AvaBakes() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6">
-            Ava Bakes 🍰
+            Ava Bakes 
           </h1>
 
           <p className="text-xl text-slate-300 max-w-3xl mx-auto">
@@ -72,7 +78,7 @@ export default function AvaBakes() {
 
 
         {/* Project Description */}
-        <div>
+        <div className="space-y-6">
 
           <Section title="Project Overview">
             <p>
@@ -242,6 +248,7 @@ export default function AvaBakes() {
 
       </div>
     </section>
+  </>
   );
 }
 

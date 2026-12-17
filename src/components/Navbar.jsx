@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -6,7 +7,33 @@ import {
   FaLinkedin,
   FaEnvelope,
   FaFileDownload,
-} from "react-icons/fa"; 
+} from "react-icons/fa";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
+
+const navLinks = [
+  { name: "About", id: "about" },
+  { name: "Skills", id: "tech-stack" },
+  { name: "Projects", id: "projects" },
+  { name: "Contact", id: "contact" },
+];
+
+const socialLinks = [
+  {
+    icon: FaGithub,
+    href: "https://github.com/matheeshagit",
+    label: "GitHub",
+  },
+  {
+    icon: FaLinkedin,
+    href: "https://linkedin.com/in/matheesha-shehan-24502623a",
+    label: "LinkedIn",
+  },
+  {
+    icon: FaEnvelope,
+    href: "mailto:12matheesha@gmail.com",
+    label: "Email",
+  },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,198 +42,202 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 30);
 
-      const sections = ["hero", "about", "tech-stack", "projects", "contact"];
+      const sections = ["hero", ...navLinks.map((link) => link.id)];
 
-      for (let id of sections) {
+      let current = "hero";
+
+      sections.forEach((id) => {
         const element = document.getElementById(id);
-        if (!element) continue;
 
-        const rect = element.getBoundingClientRect();
-        if (rect.top <= 200 && rect.bottom >= 200) {
-          setActiveSection(id);
-          break;
+        if (element && element.getBoundingClientRect().top <= 180) {
+          current = id;
         }
-      }
+      });
+
+      setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "About", id: "about" },
-    { name: "TechStack", id: "tech-stack" },
-    { name: "Projects", id: "projects" },
-    { name: "Contact", id: "contact" },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   const scrollTo = (id) => {
     setMenuOpen(false);
-    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const socialIcon = (item) => {
+    const Icon = item.icon;
+
+    return (
+      <a
+        key={item.label}
+        href={item.href}
+        aria-label={item.label}
+        target={item.href.startsWith("http") ? "_blank" : undefined}
+        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+        className="text-slate-400 hover:text-primary hover:-translate-y-1 transition-all duration-300"
+      >
+        <Icon size={19} />
+      </a>
+    );
   };
 
   return (
     <>
       <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md 
-        ${scrolled ? "bg-slate-900/90 shadow-lg py-4" : "bg-transparent py-3"}`}
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#080e1b]/85 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/10 py-3"
+            : "bg-transparent py-5"
+        }`}
       >
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
           {/* Logo */}
           <Link
             to="/"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="text-2xl font-bold text-white cursor-pointer"
+            onClick={() => {
+              setMenuOpen(false);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="text-2xl font-extrabold tracking-tight text-white"
           >
-            Matheesha<span className="text-primary">.</span>
+            Matheesha<span className="gradient-text">.</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden md:flex gap-10 text-white/80 font-medium">
+          {/* Desktop navigation */}
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <li
+              <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
-                className={`cursor-pointer transition relative ${
+                className={`relative text-sm font-medium transition-colors duration-300 py-2 ${
                   activeSection === link.id
                     ? "text-primary"
-                    : "hover:text-white"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 {link.name}
+
                 {activeSection === link.id && (
-                  <motion.div
-                    layoutId="underline"
-                    className="h-[2px] bg-primary w-full absolute -bottom-1 left-0"
+                  <motion.span
+                    layoutId="navbar-indicator"
+                    className="absolute left-0 -bottom-1 w-full h-0.5 bg-primary rounded-full"
+                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
                   />
                 )}
-              </li>
+              </button>
             ))}
-          </ul>
-          <div className="hidden md:flex items-center gap-6 text-white text-xl">
-            <a 
-              href="https://github.com/matheeshagit" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <FaGithub className="hover:text-primary transition" />
-            </a>
+          </div>
 
-            <a 
-              href="https://linkedin.com/in/matheesha-shehan-24502623a" 
-              target="_blank" 
-              rel="noopener noreferrer"
-            >
-              <FaLinkedin className="hover:text-primary transition" />
-            </a>
-
-            <a href="mailto:12matheesha@gmail.com">
-              <FaEnvelope className="hover:text-primary transition" />
-            </a>
+          {/* Desktop social links */}
+          <div className="hidden md:flex items-center gap-5">
+            {socialLinks.map(socialIcon)}
 
             <a
               href="/Matheesha_Shehan_CV.pdf"
               download
-              className="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-primary/80 transition"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold hover:shadow-lg hover:shadow-emerald-500/20 hover:-translate-y-0.5 transition-all duration-300"
             >
+              <FaFileDownload />
               Download CV
             </a>
           </div>
 
-
-
-          {/* Mobile Hamburger */}
-          <div
-            className="md:hidden text-white text-3xl cursor-pointer"
+          {/* Mobile menu button */}
+          <button
             onClick={() => setMenuOpen(true)}
+            aria-label="Open navigation menu"
+            className="md:hidden text-white text-2xl hover:text-primary transition"
           >
-            ☰
-          </div>
+            <HiMenuAlt3 />
+          </button>
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile drawer */}
       <AnimatePresence>
         {menuOpen && (
           <>
-            {/* Overlay */}
             <motion.div
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMenuOpen(false)}
             />
 
-            {/* Drawer */}
             <motion.div
-              className="fixed top-0 right-0 h-full w-72 bg-slate-900/95 shadow-xl z-50 p-8 flex flex-col justify-between"
+              className="fixed top-0 right-0 h-full w-[min(85%,360px)] bg-[#0f172a] border-l border-white/10 z-[70] p-7 flex flex-col"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              transition={{ type: "spring", stiffness: 280, damping: 28 }}
             >
-              {/* Close Button */}
-              <button
-                className="text-white text-3xl self-end mb-10"
-                onClick={() => setMenuOpen(false)}
-              >
-                ×
-              </button>
+              <div className="flex items-center justify-between mb-14">
+                <span className="text-xl font-bold text-white">
+                  Matheesha<span className="gradient-text">.</span>
+                </span>
 
-              {/* Links */}
-              <ul className="flex flex-col gap-8 text-white text-lg font-medium">
+                <button
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="text-slate-400 hover:text-white text-2xl"
+                >
+                  <HiX />
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-3">
                 {navLinks.map((link) => (
-                  <li
+                  <button
                     key={link.id}
                     onClick={() => scrollTo(link.id)}
-                    className={`cursor-pointer transition relative ${
+                    className={`text-left p-4 rounded-xl font-medium transition ${
                       activeSection === link.id
-                        ? "text-primary"
-                        : "hover:text-primary"
+                        ? "bg-emerald-500/10 text-primary border border-emerald-500/20"
+                        : "text-slate-300 hover:bg-white/5"
                     }`}
                   >
                     {link.name}
-                  </li>
+                  </button>
                 ))}
-              </ul>
+              </div>
 
-              {/* Socials + CV */}
-              <div className="mt-10 flex flex-col gap-5">
+              <div className="mt-auto space-y-7">
                 <a
                   href="/Matheesha_Shehan_CV.pdf"
                   download
-                  className="flex items-center gap-3 text-white bg-primary/20 hover:bg-primary/30 p-3 rounded-lg transition"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold"
                 >
-                  <FaFileDownload className="text-primary" />
+                  <FaFileDownload />
                   Download CV
                 </a>
 
-                <div className="flex gap-5 text-white/80 text-2xl">
-                  <a 
-                    href="https://github.com/matheeshagit" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                  >
-                    <FaGithub className="hover:text-white transition" />
-                  </a>
-
-                  <a 
-                    href="https://linkedin.com/in/matheesha-shehan-24502623a" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FaLinkedin className="hover:text-white transition" />
-                  </a>
-
-                  <a href="mailto:12matheesha@gmail.com">
-                    <FaEnvelope className="hover:text-white transition" />
-                  </a>
+                <div className="flex items-center justify-center gap-7 text-2xl">
+                  {socialLinks.map(socialIcon)}
                 </div>
 
+                <p className="text-center text-xs text-slate-500">
+                  © {new Date().getFullYear()} Matheesha Shehan
+                </p>
               </div>
             </motion.div>
           </>

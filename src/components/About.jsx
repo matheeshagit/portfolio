@@ -1,16 +1,23 @@
+
 import { motion } from "framer-motion";
+import {
+  BrainCircuit,
+  ChartNoAxesCombined,
+  Database,
+  BarChart3,
+} from "lucide-react";
 
 export default function About() {
   const container = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2 },
+      transition: { staggerChildren: 0.15 },
     },
   };
 
   const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
@@ -18,169 +25,161 @@ export default function About() {
     },
   };
 
+  const focusAreas = [
+    {
+      icon: BrainCircuit,
+      title: "AI & Machine Learning",
+      description: "Developing predictive models and intelligent solutions.",
+    },
+    {
+      icon: ChartNoAxesCombined,
+      title: "Data Science",
+      description: "Exploring data through analysis and statistical methods.",
+    },
+    {
+      icon: Database,
+      title: "Data Engineering",
+      description: "Working with databases and data processing pipelines.",
+    },
+    {
+      icon: BarChart3,
+      title: "Data Analytics",
+      description: "Turning data into insights through visualization and BI.",
+    },
+  ];
+
   return (
     <section
       id="about"
-      className="
-        w-full py-28
-        bg-linear-to-b from-slate-900 to-slate-800
-        text-slate-100
-      "
+      className="relative py-28 bg-background overflow-hidden"
     >
+      <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
+
       <motion.div
-        className="
-          max-w-6xl mx-auto px-6
-          flex flex-col md:flex-row
-          items-center gap-16
-        "
+        className="section-container relative z-10"
         variants={container}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-        {/* Profile Image */}
-        <motion.div
-          className="w-full md:w-1/2 flex justify-center"
-          variants={fadeUp}
-        >
+          {/* Profile Image */}
           <motion.div
-            className="
-              w-74 h-84
-              rounded-3xl
-              overflow-hidden
-              shadow-xl
-              border border-white/10
-            "
-            whileHover={{ scale: 1.05 }}
-            transition={{
-              type: "spring",
-              stiffness: 120,
-            }}
+            variants={fadeUp}
+            className="flex justify-center lg:justify-start"
           >
-            <motion.img
-              src="/MS.jpg"
-              alt="Matheesha Shehan"
-              className="w-full h-full object-cover"
-              initial={{ scale: 1.2 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1 }}
-            />
-          </motion.div>
-        </motion.div>
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-2xl border border-primary/20 rotate-3" />
 
-
-        {/* About Content */}
-        <motion.div
-          className="w-full md:w-1/2"
-          variants={fadeUp}
-        >
-
-          <h2
-            className="
-              text-4xl md:text-5xl
-              font-extrabold
-              mb-6
-              text-white
-            "
-          >
-            About Me
-          </h2>
-
-
-          <p
-            className="
-              text-lg
-              leading-relaxed
-              mb-6
-              text-slate-300
-            "
-          >
-            I'm{" "}
-            <span className="text-emerald-400 font-semibold">
-              Matheesha Shehan
-            </span>
-            , an undergraduate pursuing a{" "}
-            <span className="text-emerald-400 font-semibold">
-              BSc (Hons) in Information Technology specializing in Data Science
-            </span>
-            .
-            I am passionate about transforming raw data into meaningful insights
-            and building intelligent solutions that solve real-world problems.
-          </p>
-
-
-          <p
-            className="
-              text-lg
-              leading-relaxed
-              mb-6
-              text-slate-300
-            "
-          >
-            My interests focus on{" "}
-            <span className="text-emerald-400 font-semibold">
-              Machine Learning, Data Analytics, Data Engineering,
-              Business Intelligence, and Statistical Modeling
-            </span>
-            .
-            I enjoy working throughout the complete data lifecycle —
-            from data collection and preprocessing to exploratory analysis,
-            predictive modeling, and communicating insights through
-            interactive visualizations.
-          </p>
-
-
-          <p
-            className="
-              text-lg
-              leading-relaxed
-              text-slate-300
-            "
-          >
-            Beyond data science, I also develop{" "}
-            <span className="text-emerald-400 font-semibold">
-              full-stack applications
-            </span>
-            that integrate analytics and machine learning models into
-            practical solutions. This allows me to bridge the gap between
-            data-driven insights and real-world software applications.
-          </p>
-
-
-          {/* Focus Areas */}
-          <div className="mt-10 grid grid-cols-2 gap-4">
-
-            {[
-              "Machine Learning",
-              "Data Analytics",
-              "Data Engineering",
-              "Business Intelligence",
-            ].map((item, index) => (
               <motion.div
-                key={index}
-                variants={fadeUp}
-                className="
-                  px-4 py-3
-                  rounded-xl
-                  bg-white/5
-                  border border-white/10
-                  text-slate-200
-                  text-sm
-                  font-medium
-                  hover:-translate-y-1
-                  transition
-                "
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.3 }}
+                className="relative w-72 h-80 md:w-80 md:h-96
+                           overflow-hidden rounded-2xl
+                           border border-slate-700/70
+                           bg-surface shadow-2xl"
               >
-                {item}
+                <img
+                  src="/MS.jpg"
+                  alt="Matheesha Shehan"
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
-            ))}
 
-          </div>
+              <div className="absolute -bottom-5 -right-5 glass
+                              rounded-xl px-5 py-3">
+                <p className="text-sm text-slate-400">
+                  Currently studying
+                </p>
+                <p className="text-white font-semibold text-sm">
+                  BSc IT · Data Science
+                </p>
+              </div>
+            </div>
+          </motion.div>
 
+          {/* About Content */}
+          <motion.div variants={fadeUp}>
+            <p className="text-primary text-sm font-semibold
+                          tracking-widest uppercase mb-4">
+              Get to know me
+            </p>
 
-        </motion.div>
+            <h2 className="text-4xl md:text-5xl font-bold
+                           text-white tracking-tight mb-7">
+              About <span className="gradient-text">Me</span>
+            </h2>
 
+            <p className="text-slate-300 text-base md:text-lg
+                          leading-relaxed mb-5">
+              I'm <span className="text-white font-semibold">
+                Matheesha Shehan
+              </span>, an undergraduate at SLIIT pursuing a
+              BSc (Hons) in Information Technology specializing
+              in Data Science.
+            </p>
+
+            <p className="text-slate-400 text-base leading-relaxed mb-5">
+              I'm interested in exploring data, discovering meaningful
+              patterns, and developing intelligent solutions to
+              real-world problems. My interests span{" "}
+              <span className="text-slate-200">
+                Data Science, Artificial Intelligence, Machine Learning,
+                Data Analytics, and Data Engineering.
+              </span>
+            </p>
+
+            <p className="text-slate-400 text-base leading-relaxed">
+              I also enjoy building software applications that bring
+              data-driven ideas into practice, combining analytical
+              thinking with practical development skills.
+            </p>
+
+            {/* Focus Areas */}
+            <div className="mt-10">
+              <h3 className="text-white text-sm font-semibold
+                             uppercase tracking-wider mb-5">
+                Areas of Interest
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {focusAreas.map((area, index) => {
+                  const Icon = area.icon;
+
+                  return (
+                    <motion.div
+                      key={area.title}
+                      variants={fadeUp}
+                      whileHover={{ y: -3 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex gap-3 p-4 rounded-xl
+                                 bg-surface/70 border border-slate-800
+                                 hover:border-primary/40
+                                 transition-colors duration-300"
+                    >
+                      <div className="shrink-0 w-10 h-10 rounded-lg
+                                      bg-primary/10 flex items-center
+                                      justify-center">
+                        <Icon size={20} className="text-primary" />
+                      </div>
+
+                      <div>
+                        <h4 className="text-sm font-semibold text-white">
+                          {area.title}
+                        </h4>
+                        <p className="text-xs text-slate-400
+                                      leading-relaxed mt-1">
+                          {area.description}
+                        </p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );

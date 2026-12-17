@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 
 import {
@@ -14,115 +15,192 @@ import {
   SiGithub,
 } from "react-icons/si";
 
+import {
+  BrainCircuit,
+  Database,
+  BarChart3,
+  Code2,
+} from "lucide-react";
 
-const techs = [
-  { name: "Python", logo: SiPython },
-  { name: "Pandas", logo: SiPandas },
-  { name: "NumPy", logo: SiNumpy },
-  { name: "Scikit-learn", logo: SiScikitlearn },
-  { name: "R", logo: SiR },
-
-  { name: "React", logo: SiReact },
-  { name: "JavaScript", logo: SiJavascript },
-  { name: "FastAPI", logo: SiFastapi },
-
-  { name: "PostgreSQL", logo: SiPostgresql },
-
-  { name: "Git", logo: SiGit },
-  { name: "GitHub", logo: SiGithub },
+const skillGroups = [
+  {
+    title: "Data Science & Machine Learning",
+    description: "Working with data, statistical methods and predictive models.",
+    icon: BrainCircuit,
+    skills: [
+      { name: "Python", logo: SiPython },
+      { name: "R", logo: SiR },
+      { name: "Pandas", logo: SiPandas },
+      { name: "NumPy", logo: SiNumpy },
+      { name: "Scikit-learn", logo: SiScikitlearn },
+    ],
+  },
+  {
+    title: "Databases & Data Engineering",
+    description: "Managing, querying and processing structured data.",
+    icon: Database,
+    skills: [
+      { name: "SQL" },
+      { name: "MySQL" },
+      { name: "SQL Server" },
+      { name: "Oracle Database" },
+      { name: "PostgreSQL", logo: SiPostgresql },
+      { name: "ETL / ELT" },
+    ],
+  },
+  {
+    title: "Analytics & Visualization",
+    description: "Exploring data and communicating meaningful insights.",
+    icon: BarChart3,
+    skills: [
+      { name: "Power BI" },
+      { name: "Tableau" },
+      { name: "Microsoft Excel" },
+      { name: "Exploratory Data Analysis" },
+      { name: "Statistical Analysis" },
+    ],
+  },
+  {
+    title: "Development & Tools",
+    description: "Building applications and managing development workflows.",
+    icon: Code2,
+    skills: [
+      { name: "FastAPI", logo: SiFastapi },
+      { name: "React", logo: SiReact },
+      { name: "JavaScript", logo: SiJavascript },
+      { name: "Git", logo: SiGit },
+      { name: "GitHub", logo: SiGithub },
+      { name: "Java" },
+      { name: "Linux" },
+    ],
+  },
 ];
 
+const container = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12 },
+  },
+};
+
+const cardAnimation = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+};
 
 export default function TechStack() {
   return (
     <section
       id="tech-stack"
-      className="py-28 bg-slate-800 overflow-hidden"
+      className="relative py-28 bg-background overflow-hidden"
     >
+      <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-6 mb-16 text-center">
+      <div className="section-container relative z-10">
 
-        <h2 className="text-4xl md:text-5xl font-bold text-white">
-          Technologies I Work With
-        </h2>
-
-        <p className="mt-4 text-slate-400 text-lg max-w-2xl mx-auto">
-          The technologies, frameworks, and tools I use to build
-          data-driven applications, machine learning solutions,
-          and modern web platforms.
-        </p>
-
-      </div>
-
-
-      <div className="relative overflow-hidden">
-
+        {/* Section Heading */}
         <motion.div
-          animate={{
-            x: ["0%", "-50%"],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 30,
-            ease: "linear",
-          }}
-          className="flex w-max"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-2xl mb-14"
         >
+          <p className="text-primary text-sm font-semibold
+                        tracking-widest uppercase mb-4">
+            My Technical Toolkit
+          </p>
 
-          {[...techs, ...techs].map((tech, index) => {
+          <h2 className="text-4xl md:text-5xl font-bold
+                         tracking-tight text-white">
+            Technologies I <span className="gradient-text">Work With</span>
+          </h2>
 
-            const Icon = tech.logo;
-
-            return (
-              <div
-                key={index}
-                className="
-                  mx-6
-                  flex flex-col
-                  items-center
-                  justify-center
-                  bg-white/5
-                  border border-white/10
-                  rounded-2xl
-                  w-36
-                  h-36
-                  hover:bg-white/10
-                  transition
-                "
-              >
-
-                <Icon
-                  className="
-                    text-5xl
-                    text-slate-400
-                    hover:text-emerald-400
-                    transition-colors
-                    duration-300
-                  "
-                />
-
-
-                <p
-                  className="
-                    mt-4
-                    text-slate-200
-                    text-sm
-                    font-medium
-                    text-center
-                  "
-                >
-                  {tech.name}
-                </p>
-
-              </div>
-            );
-
-          })}
-
+          <p className="mt-5 text-slate-400 text-base md:text-lg leading-relaxed">
+            A collection of programming languages, frameworks,
+            databases and tools I use across data science,
+            machine learning, analytics and software development.
+          </p>
         </motion.div>
 
-      </div>
+        {/* Skill Categories */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-5"
+        >
+          {skillGroups.map((group) => {
+            const GroupIcon = group.icon;
 
+            return (
+              <motion.div
+                key={group.title}
+                variants={cardAnimation}
+                className="p-6 md:p-7 rounded-2xl
+                           bg-surface/70 border border-slate-800
+                           hover:border-primary/30
+                           transition-colors duration-300"
+              >
+                {/* Category Heading */}
+                <div className="flex items-start gap-4 mb-7">
+                  <div className="w-12 h-12 shrink-0 rounded-xl
+                                  bg-primary/10 flex items-center
+                                  justify-center">
+                    <GroupIcon size={23} className="text-primary" />
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">
+                      {group.title}
+                    </h3>
+
+                    <p className="text-sm text-slate-400 mt-1 leading-relaxed">
+                      {group.description}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Individual Skills */}
+                <div className="flex flex-wrap gap-2.5">
+                  {group.skills.map((skill) => {
+                    const SkillIcon = skill.logo;
+
+                    return (
+                      <div
+                        key={skill.name}
+                        className="inline-flex items-center gap-2
+                                   px-3 py-2 rounded-lg
+                                   bg-slate-800/70
+                                   border border-slate-700/70
+                                   text-sm text-slate-300
+                                   hover:text-white
+                                   hover:border-primary/40
+                                   transition-colors duration-200"
+                      >
+                        {SkillIcon && (
+                          <SkillIcon
+                            size={15}
+                            className="text-slate-400"
+                          />
+                        )}
+
+                        <span>{skill.name}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
     </section>
   );
 }

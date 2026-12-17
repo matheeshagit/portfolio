@@ -1,201 +1,256 @@
+
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaEnvelope,
+} from "react-icons/fa";
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  Send,
+} from "lucide-react";
 
-
-export default function Contact() {
-  const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-  };
-
-  const container = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
-
-  const handleSubmit = (e) => {
-  // Let the form submit
-  // But reset right after a short delay so FormSubmit can trigger
-  setTimeout(() => {
-    e.target.reset();
-  }, 100);
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55 },
+  },
 };
 
-
+export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full py-28 bg-gradient-to-b from-slate-900 to-slate-800 text-slate-100"
+      className="relative w-full overflow-hidden bg-background py-24 md:py-28"
     >
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="section-container relative z-10">
 
-        {/* Header */}
-        <motion.h2
-          className="text-4xl md:text-5xl font-extrabold mb-6 text-center text-white"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-        >
-          Contact
-        </motion.h2>
-
-        <motion.p
-          className="text-lg text-slate-300 text-center max-w-2xl mx-auto mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          Feel free to reach out — whether it's about a project, collaboration, or just to say hi.
-        </motion.p>
-
-        {/* Contact Content */}
+        {/* Section Heading */}
         <motion.div
-          className="grid md:grid-cols-2 gap-12"
-          variants={container}
+          className="mb-16 text-center"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+          viewport={{ once: true }}
         >
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+            Contact
+          </p>
 
-          {/* Contact Details */}
+          <h2 className="text-3xl font-bold text-white md:text-4xl">
+            Let's Connect
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-400 md:text-lg">
+            Have a project in mind, an opportunity to discuss, or simply
+            want to connect? I'd be happy to hear from you.
+          </p>
+        </motion.div>
+
+        {/* Contact Content */}
+        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:gap-14">
+
+          {/* Contact Information */}
           <motion.div
-            className="space-y-6"
+            className="flex flex-col justify-between space-y-10"
+            initial="hidden"
+            whileInView="visible"
             variants={fadeUp}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <h3 className="text-2xl font-bold text-white mb-4">Get in Touch</h3>
+            <div>
+              <h3 className="text-2xl font-semibold text-white">
+                Get in Touch
+              </h3>
 
-            <p className="text-slate-300 leading-relaxed">
-              I’m always open to discussing new opportunities, creative ideas, or potential
-              collaborations.
-            </p>
+              <p className="mt-4 max-w-md leading-relaxed text-slate-400">
+                I'm open to discussing opportunities and collaborating
+                on projects involving Data Science, AI, Machine Learning,
+                and data-driven solutions.
+              </p>
 
-            <div className="space-y-4">
+              {/* Contact Details */}
+              <div className="mt-10 space-y-7">
 
-              <div>
-                <p className="text-sm text-slate-400">Email</p>
-                <p className="text-lg font-medium text-emerald-400">
-                  12matheesha@gmail.com
-                </p>
-              </div>
+                <a
+                  href="mailto:12matheesha@gmail.com"
+                  className="group flex items-center gap-4"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-surface text-primary transition-colors group-hover:border-primary/40">
+                    <Mail size={20} />
+                  </div>
 
-              <div>
-                <p className="text-sm text-slate-400">Location</p>
-                <p className="text-lg font-medium">Sri Lanka</p>
-              </div>
+                  <div>
+                    <p className="text-sm text-slate-500">Email</p>
+                    <p className="mt-1 font-medium text-slate-200 transition-colors group-hover:text-primary">
+                      12matheesha@gmail.com
+                    </p>
+                  </div>
 
-              <div>
-                <p className="text-sm text-slate-400">Socials</p>
-                <div className="flex gap-5 mt-2 text-2xl">
-                    <a
-                        href="https://github.com/matheeshagit"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-emerald-400 hover:text-emerald-300 transition"
-                    >
-                        <FaGithub />
-                    </a>
+                  <ArrowUpRight
+                    size={17}
+                    className="ml-auto text-slate-500 transition-colors group-hover:text-primary"
+                  />
+                </a>
 
-                    <a
-                        href="https://linkedin.com/in/matheesha-shehan-24502623a"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-emerald-400 hover:text-emerald-300 transition"
-                    >
-                        <FaLinkedin />
-                    </a>
+                <div className="flex items-center gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-surface text-primary">
+                    <MapPin size={20} />
+                  </div>
 
-                    <a
-                        href="mailto:12matheesha@gmail.com"
-                        className="text-emerald-400 hover:text-emerald-300 transition"
-                    >
-                        <FaEnvelope />
-                    </a>
-                    </div>
+                  <div>
+                    <p className="text-sm text-slate-500">Location</p>
+                    <p className="mt-1 font-medium text-slate-200">
+                      Sri Lanka
+                    </p>
+                  </div>
+                </div>
 
               </div>
+            </div>
 
+            {/* Social Links */}
+            <div>
+              <p className="mb-4 text-sm font-medium text-slate-400">
+                Find me on
+              </p>
+
+              <div className="flex gap-3">
+
+                <a
+                  href="https://github.com/matheeshagit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-surface text-slate-300 transition-all hover:border-primary/40 hover:text-primary"
+                >
+                  <FaGithub size={19} />
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/matheesha-shehan-24502623a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-surface text-slate-300 transition-all hover:border-primary/40 hover:text-primary"
+                >
+                  <FaLinkedin size={19} />
+                </a>
+
+                <a
+                  href="mailto:12matheesha@gmail.com"
+                  aria-label="Email"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-surface text-slate-300 transition-all hover:border-primary/40 hover:text-primary"
+                >
+                  <FaEnvelope size={18} />
+                </a>
+
+              </div>
             </div>
           </motion.div>
 
-          {/* Contact Form — Static */}
+          {/* Contact Form */}
           <motion.form
-            className="
-                bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 shadow-xl space-y-6
-            "
+            className="space-y-5 rounded-2xl border border-white/10 bg-surface/70 p-6 md:p-8"
+            initial="hidden"
+            whileInView="visible"
             variants={fadeUp}
+            viewport={{ once: true, amount: 0.2 }}
             action="https://formsubmit.co/12matheesha@gmail.com"
             method="POST"
-            onSubmit={handleSubmit}
-            >
+          >
+            <div>
+              <h3 className="text-xl font-semibold text-white">
+                Send a Message
+              </h3>
+              <p className="mt-2 text-sm text-slate-400">
+                Fill out the form and I'll get back to you.
+              </p>
+            </div>
 
-            {/* Disable CAPTCHA */}
-            <input type="hidden" name="_captcha" value="false" />
+            <input
+              type="hidden"
+              name="_next"
+              value="https://portfolio-matheesha-shehan.vercel.app"
+            />
 
-            {/* Redirect URL after success */}
-            <input type="hidden" name="_next" value="https://yourwebsite.com/thank-you" />
+            <input
+              type="hidden"
+              name="_subject"
+              value="New Portfolio Contact Message"
+            />
 
             <div>
-                <label className="block mb-2 text-slate-200">Your Name</label>
-                <input
+              <label
+                htmlFor="contact-name"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
+                Your Name
+              </label>
+
+              <input
+                id="contact-name"
                 type="text"
                 name="name"
                 required
                 placeholder="John Doe"
-                className="
-                    w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 
-                    text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-400
-                "
-                />
+                className="w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-600 focus:border-primary"
+              />
             </div>
 
             <div>
-                <label className="block mb-2 text-slate-200">Email</label>
-                <input
+              <label
+                htmlFor="contact-email"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
+                Email Address
+              </label>
+
+              <input
+                id="contact-email"
                 type="email"
                 name="email"
                 required
                 placeholder="example@email.com"
-                className="
-                    w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 
-                    text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-400
-                "
-                />
+                className="w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-600 focus:border-primary"
+              />
             </div>
 
             <div>
-                <label className="block mb-2 text-slate-200">Message</label>
-                <textarea
-                rows="4"
+              <label
+                htmlFor="contact-message"
+                className="mb-2 block text-sm font-medium text-slate-300"
+              >
+                Message
+              </label>
+
+              <textarea
+                id="contact-message"
                 name="message"
+                rows="5"
                 required
-                placeholder="Write your message..."
-                className="
-                    w-full px-4 py-3 rounded-xl bg-slate-800 border border-white/10 
-                    text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-400
-                "
-                />
+                placeholder="Write your message here..."
+                className="w-full resize-none rounded-xl border border-white/10 bg-background px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-600 focus:border-primary"
+              />
             </div>
 
-            <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="
-                w-full py-4 rounded-xl font-semibold text-lg
-                bg-gradient-to-r from-primary to-accent text-white
-                shadow-lg hover:shadow-emerald-500/30 transition-all duration-300
-                "
+            <button
+              type="submit"
+              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-semibold text-slate-950 transition-all duration-300 hover:bg-emerald-400"
             >
-                Send Message
-            </motion.button>
-            </motion.form>
+              Send Message
+              <Send
+                size={17}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </button>
 
-
-        </motion.div>
+          </motion.form>
+        </div>
       </div>
     </section>
   );
